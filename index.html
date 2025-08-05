@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Movie Search App</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    #movie { margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h2>Movie Search App 🎬</h2>
+  <input type="text" id="movieName" placeholder="Enter movie name" />
+  <button onclick="searchMovie()">Search</button>
+
+  <div id="movie"></div>
+
+  <script>
+    async function searchMovie() {
+      const name = document.getElementById('movieName').value;
+      const url = `https://www.omdbapi.com/?apikey=fa1c9c03&t=${name}`;
+
+      try {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (data.Response === "False") {
+          document.getElementById("movie").innerHTML = "<p>Movie not found!</p>";
+          return;
+        }
+
+        document.getElementById("movie").innerHTML = `
+          <h3>${data.Title} (${data.Year})</h3>
+          <img src="${data.Poster}" alt="${data.Title}" width="200" />
+          <p><strong>Released:</strong> ${data.Released}</p>
+          <p><strong>Director:</strong> ${data.Director}</p>
+          <p><strong>Writer:</strong> ${data.Writer}</p>
+          <p><strong>Actors:</strong> ${data.Actors}</p>
+          <p><strong>Language:</strong> ${data.Language}</p>
+          <p><strong>Country:</strong> ${data.Country}</p>
+          <p><strong>Awards:</strong> ${data.Awards}</p>
+          <p><strong>Ratings:</strong> ${data.imdbRating}</p>
+        `;
+      } catch (err) {
+        document.getElementById("movie").innerHTML = "<p>Error fetching data.</p>";
+        console.error(err);
+      }
+    }
+  </script>
+</body>
+</html>
